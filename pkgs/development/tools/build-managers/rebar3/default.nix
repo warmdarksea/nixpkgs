@@ -12,15 +12,15 @@
   git,
   gnused,
   nix,
-  pkgsBuildHost,
   rebar3-nix,
+  buildBeamPackages
 }:
 
 let
   version = "3.27.0";
   owner = "erlang";
   deps = import ./rebar-deps.nix { inherit fetchFromGitHub fetchgit fetchHex; };
-  escript = "${pkgsBuildHost.beam_minimal.interpreters.erlang}/bin/escript";
+  escript = "${buildBeamPackages.erlang}/bin/escript";
   rebar3 = stdenv.mkDerivation rec {
     pname = "rebar3";
     inherit version erlang;

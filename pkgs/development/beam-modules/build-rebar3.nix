@@ -3,8 +3,12 @@
   beamCopySourceHook,
   beamModuleInstallHook,
   rebar3CompileHook,
-  rebar3WithPlugins,
+  #rebar3WithPlugins,
   rebarDevendorPatchHook,
+
+  #beamPackages,
+  #pkgsBuildHost,
+  buildBeamPackages,
 
   libyaml,
   openssl,
@@ -35,7 +39,7 @@ lib.extendMkDerivation {
       ...
     }@args:
     let
-      rebar3Custom = rebar3WithPlugins {
+      rebar3Custom = buildBeamPackages.rebar3WithPlugins {
         plugins = buildPlugins;
       };
     in
@@ -48,11 +52,12 @@ lib.extendMkDerivation {
         beamCopySourceHook
         beamModuleInstallHook
         rebar3CompileHook
+        rebar3Custom
       ];
 
       buildInputs = (args.buildInputs or [ ]) ++ [
         erlang
-        rebar3Custom
+        #rebar3Custom
         openssl
         libyaml
       ];
